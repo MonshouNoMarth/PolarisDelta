@@ -1,0 +1,33 @@
+# Tabla de Delta T (TT - UT1, segundos) que Swiss Ephemeris lee al arrancar y que amplía/sustituye su
+# tabla interna. SwissEphNet porta Swiss Ephemeris 2.08, cuya tabla termina en 2018 y extrapola ~4 s de
+# más en 2026 (2" de error en la Luna). Valores copiados de swephlib.c de Swiss Ephemeris 2.10.03
+# (IERS hasta 2023, extrapolación oficial 2024-2028). Formato: año en columna 1, valor tras el espacio.
+2000 63.8285
+2001 64.0908
+2002 64.2998
+2003 64.4734
+2004 64.5736
+2005 64.6876
+2006 64.8452
+2007 65.1464
+2008 65.4574
+2009 65.7768
+2010 66.0699
+2011 66.3246
+2012 66.6030
+2013 66.9069
+2014 67.2810
+2015 67.6439
+2016 68.1024
+2017 68.5927
+2018 68.9676
+2019 69.2202
+2020 69.3612
+2021 69.3593
+2022 69.2945
+2023 69.1833
+2024 69.10
+2025 69.00
+2026 68.90
+2027 68.80
+2028 68.80

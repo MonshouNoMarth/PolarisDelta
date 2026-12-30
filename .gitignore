@@ -1,0 +1,38 @@
+# Godot 4.2+ specific ignores
+~*.dll
+
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+# Los *.uid (Godot 4.4+) y *.import SÍ se versionan: las escenas referencian los scripts por uid://.
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export outputs
+*.exe
+# Uncomment if your project does not version PCK files as runtime dependencies.
+# *.pck
+
+# .NET (proyectos src/Core y tests)
+bin/
+obj/
+
+# Datos personales. La carpeta de datos del usuario se llama igual que la que crea «git clone»
+# (<perfil>/PolarisDelta): si el repositorio se clona en el perfil, las cartas quedan dentro de él.
+CNatales.db*
+/settings.cfg
+
+# Paquetes descargables (tools/package.sh)
+/dist/

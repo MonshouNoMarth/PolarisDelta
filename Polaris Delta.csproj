@@ -1,0 +1,28 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>PolarisDelta</RootNamespace>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- El núcleo (src/Core), sus tests y las herramientas (tools/) son proyectos independientes sin Godot. -->
+    <Compile Remove="src/Core/**" />
+    <Compile Remove="tests/**" />
+    <Compile Remove="tools/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Textos de «Acerca de»: incrustados para que todo ejecutable exportado lleve sus licencias. -->
+    <EmbeddedResource Include="LICENSE-AGPL" LogicalName="LICENSE-AGPL" />
+    <EmbeddedResource Include="ephe/LICENSE-SWISSEPH.txt" LogicalName="LICENSE-SWISSEPH.txt" />
+    <EmbeddedResource Include="licenses/SwissEphNet.txt" LogicalName="SwissEphNet.txt" />
+    <EmbeddedResource Include="licenses/OFL-1.1.txt" LogicalName="OFL-1.1.txt" />
+    <EmbeddedResource Include="licenses/Apache-2.0.txt" LogicalName="Apache-2.0.txt" />
+    <EmbeddedResource Include="licenses/Unicode-3.0.txt" LogicalName="Unicode-3.0.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Presentation consume Core; Swiss Ephemeris solo es accesible desde Core. -->
+    <ProjectReference Include="src/Core/PolarisDelta.Core.csproj" />
+  </ItemGroup>
+</Project>

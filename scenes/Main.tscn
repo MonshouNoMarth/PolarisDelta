@@ -1,0 +1,540 @@
+[gd_scene format=3 uid="uid://crc6onmf8b05r"]
+
+[ext_resource type="Script" uid="uid://cqgm8gn7k2050" path="res://src/Presentation/MainView.cs" id="1_main"]
+[ext_resource type="Script" uid="uid://dc1nkr0n8sl61" path="res://src/Presentation/Wheel/ZodiacWheel2D.cs" id="2_wheel"]
+[ext_resource type="Script" uid="uid://ut1x0jd6u04" path="res://src/Presentation/Tables/ChartTable2D.cs" id="3_table"]
+[ext_resource type="Script" uid="uid://ckq8y2mou6ara" path="res://src/Presentation/Places/PlacePicker.cs" id="4_picker"]
+[ext_resource type="Script" uid="uid://cdmel2moot8la" path="res://src/Presentation/Cycles/CyclesPanel.cs" id="5_cycles"]
+[ext_resource type="Script" uid="uid://cuutb7teseelu" path="res://src/Presentation/Eclipses/EclipsesPanel.cs" id="6_eclipses"]
+[ext_resource type="Script" uid="uid://b3giwqb5irium" path="res://src/Presentation/Map/WorldMap2D.cs" id="7_map"]
+[ext_resource type="Script" uid="uid://dgk5oty1h6epm" path="res://src/Presentation/Stars/StarsPanel.cs" id="8_stars"]
+
+[node name="Main" type="Control" unique_id=576393682]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="Panel" parent="." unique_id=1670896142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=509977258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1826009805]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/Layout" unique_id=729526870]
+layout_mode = 2
+
+[node name="MundaneLabel" type="Label" parent="Margin/Layout/TopBar" unique_id=1086222120]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "MUNDANA"
+
+[node name="World" type="Button" parent="Margin/Layout/TopBar" unique_id=1553942260]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Mundial"
+
+[node name="Country" type="Button" parent="Margin/Layout/TopBar" unique_id=905561886]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "País"
+
+[node name="City" type="Button" parent="Margin/Layout/TopBar" unique_id=1893314605]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Ciudad"
+
+[node name="Sep1" type="VSeparator" parent="Margin/Layout/TopBar" unique_id=1010192162]
+layout_mode = 2
+
+[node name="PersonalLabel" type="Label" parent="Margin/Layout/TopBar" unique_id=1045728443]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "PERSONAL"
+
+[node name="Natal" type="Button" parent="Margin/Layout/TopBar" unique_id=1626753048]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Natal"
+
+[node name="Transits" type="Button" parent="Margin/Layout/TopBar" unique_id=2053869968]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Tránsitos"
+
+[node name="SolarReturn" type="Button" parent="Margin/Layout/TopBar" unique_id=1300000100]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Revoluc."
+
+[node name="Progressions" type="Button" parent="Margin/Layout/TopBar" unique_id=1300000110]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Progres."
+
+[node name="Spacer" type="Control" parent="Margin/Layout/TopBar" unique_id=1425352781]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tropical" type="Button" parent="Margin/Layout/TopBar" unique_id=575280138]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Tropical"
+
+[node name="Sidereal" type="Button" parent="Margin/Layout/TopBar" unique_id=722358403]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Sideral"
+
+[node name="Ayanamsa" type="OptionButton" parent="Margin/Layout/TopBar" unique_id=2067680428]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+tooltip_text = "Ayanamsa (modo sideral)"
+focus_mode = 0
+clip_text = true
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="Sep2" type="VSeparator" parent="Margin/Layout/TopBar" unique_id=2137718432]
+layout_mode = 2
+
+[node name="HouseLabel" type="Label" parent="Margin/Layout/TopBar" unique_id=568797719]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Casas"
+
+[node name="HouseSystem" type="OptionButton" parent="Margin/Layout/TopBar" unique_id=995416841]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="Sep3" type="VSeparator" parent="Margin/Layout/TopBar" unique_id=1300000001]
+layout_mode = 2
+
+[node name="ThemeLabel" type="Label" parent="Margin/Layout/TopBar" unique_id=1300000002]
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Tema"
+
+[node name="ThemeSelect" type="OptionButton" parent="Margin/Layout/TopBar" unique_id=1300000111]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Colores de la ventana"
+focus_mode = 0
+
+[node name="SepExport" type="VSeparator" parent="Margin/Layout/TopBar" unique_id=1300000048]
+layout_mode = 2
+
+[node name="Export" type="MenuButton" parent="Margin/Layout/TopBar" unique_id=1300000049]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Guarda la vista como imagen PNG o su tabla como CSV"
+focus_mode = 0
+text = "Exportar"
+flat = false
+
+[node name="About" type="Button" parent="Margin/Layout/TopBar" unique_id=1300000090]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Licencia, código fuente y procedencia de los datos"
+focus_mode = 0
+text = "Acerca de"
+
+[node name="ContextBar" type="HBoxContainer" parent="Margin/Layout" unique_id=1300000010]
+layout_mode = 2
+
+[node name="CountryLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000011]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "País"
+
+[node name="CountryPicker" type="LineEdit" parent="Margin/Layout/ContextBar" unique_id=1300000012]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+script = ExtResource("4_picker")
+Mode = 1
+
+[node name="FoundationLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000045]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Fundación"
+
+[node name="FoundationSelect" type="OptionButton" parent="Margin/Layout/ContextBar" unique_id=1300000046]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+tooltip_text = "Carta fundacional del país (fecha oficial; hora desconocida: mediodía local medio)"
+focus_mode = 0
+fit_to_longest_item = false
+
+[node name="CityLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000013]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Ciudad"
+
+[node name="CityPicker" type="LineEdit" parent="Margin/Layout/ContextBar" unique_id=1300000014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+script = ExtResource("4_picker")
+
+[node name="ChartLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000015]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Carta"
+
+[node name="ChartSelect" type="OptionButton" parent="Margin/Layout/ContextBar" unique_id=1300000016]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+tooltip_text = "Cartas guardadas en PolarisDelta/CNatales.db"
+focus_mode = 0
+fit_to_longest_item = false
+
+[node name="NewChart" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000017]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Nueva"
+
+[node name="EditChart" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000018]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Editar"
+
+[node name="DeleteChart" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000019]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Eliminar"
+
+[node name="ReturnSep" type="VSeparator" parent="Margin/Layout/ContextBar" unique_id=1300000101]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReturnSun" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000120]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Revolución solar: el Sol vuelve a su longitud natal (una al año)"
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+text = "Sol"
+
+[node name="ReturnMoon" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000121]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Revolución lunar: la Luna vuelve a su longitud natal (una cada 27,3 días)"
+focus_mode = 0
+toggle_mode = true
+text = "Luna"
+
+[node name="ReturnLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000102]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Año"
+
+[node name="ReturnPrev" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000103]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Revolución solar del año anterior"
+focus_mode = 0
+text = "◀"
+
+[node name="ReturnYear" type="LineEdit" parent="Margin/Layout/ContextBar" unique_id=1300000104]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+tooltip_text = "Año del cumpleaños cuya revolución solar se calcula
+Intro: calcular"
+alignment = 1
+max_length = 10
+
+[node name="ReturnNext" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000105]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Revolución solar del año siguiente"
+focus_mode = 0
+text = "▶"
+
+[node name="ReturnRelocated" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000106]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Levanta la carta en la ciudad elegida en lugar del lugar de nacimiento
+(el instante es el mismo; cambian casas y ángulos)"
+focus_mode = 0
+toggle_mode = true
+text = "Relocalizada"
+
+[node name="ReturnOverNatal" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000107]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Bi-rueda: natal dentro y revolución fuera, con las casas natales
+y los aspectos de la revolución a la natal"
+focus_mode = 0
+toggle_mode = true
+text = "Sobre natal"
+
+[node name="ViewSep" type="VSeparator" parent="Margin/Layout/ContextBar" unique_id=1300000030]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ViewLabel" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000031]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+text = "Vista"
+
+[node name="ViewChart" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000032]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Tablas de posiciones, cúspides y aspectos del instante"
+focus_mode = 0
+text = "Carta"
+
+[node name="ViewCycles" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000033]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Instantes exactos de aspecto en un rango de fechas"
+focus_mode = 0
+text = "Ciclos"
+
+[node name="ViewEclipses" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000034]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Eclipses solares y lunares de un rango de fechas"
+focus_mode = 0
+text = "Eclipses"
+
+[node name="ViewMap" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000035]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Mapa del mundo: pulsa para elegir la ciudad"
+focus_mode = 0
+text = "Mapa"
+
+[node name="ViewStars" type="Button" parent="Margin/Layout/ContextBar" unique_id=1300000036]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Todas las estrellas fijas de Swiss Ephemeris con su posición y conjunciones"
+focus_mode = 0
+text = "Estrellas"
+
+[node name="PlaceInfo" type="Label" parent="Margin/Layout/ContextBar" unique_id=1300000020]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DimLabel"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+
+[node name="Body" type="HSplitContainer" parent="Margin/Layout" unique_id=956983589]
+layout_mode = 2
+size_flags_vertical = 3
+split_offsets = PackedInt32Array(60)
+split_offset = 60
+
+[node name="Wheel" type="Control" parent="Margin/Layout/Body" unique_id=154173558]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+script = ExtResource("2_wheel")
+
+[node name="Side" type="Control" parent="Margin/Layout/Body" unique_id=1300000040]
+custom_minimum_size = Vector2(790, 0)
+layout_mode = 2
+
+[node name="Table" type="Control" parent="Margin/Layout/Body/Side" unique_id=278022931]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_table")
+
+[node name="Cycles" type="VBoxContainer" parent="Margin/Layout/Body/Side" unique_id=1300000041]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_cycles")
+
+[node name="WorldCycles" type="VBoxContainer" parent="Margin/Layout/Body/Side" unique_id=1300000042]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_cycles")
+Mundane = true
+
+[node name="CountryCycles" type="VBoxContainer" parent="Margin/Layout/Body/Side" unique_id=1300000047]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_cycles")
+
+[node name="Eclipses" type="VBoxContainer" parent="Margin/Layout/Body/Side" unique_id=1300000043]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_eclipses")
+
+[node name="Map" type="Control" parent="Margin/Layout/Body/Side" unique_id=1300000044]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_map")
+
+[node name="Stars" type="VBoxContainer" parent="Margin/Layout/Body/Side" unique_id=1300000050]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_stars")
+
+[node name="Status" type="Label" parent="Margin/Layout" unique_id=1772964149]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+
+[node name="TimeBar" type="HBoxContainer" parent="Margin/Layout" unique_id=2038483073]
+layout_mode = 2
+
+[node name="Now" type="Button" parent="Margin/Layout/TimeBar" unique_id=1325357727]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Ahora"
+
+[node name="BackDay" type="Button" parent="Margin/Layout/TimeBar" unique_id=1211462998]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "−1 d"
+
+[node name="BackHour" type="Button" parent="Margin/Layout/TimeBar" unique_id=733641151]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "−1 h"
+
+[node name="PlayBack" type="Button" parent="Margin/Layout/TimeBar" unique_id=1300000060]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+focus_mode = 0
+text = "◀"
+
+[node name="Play" type="Button" parent="Margin/Layout/TimeBar" unique_id=1217540017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+focus_mode = 0
+text = "▶"
+
+[node name="ForwardHour" type="Button" parent="Margin/Layout/TimeBar" unique_id=1904474970]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "+1 h"
+
+[node name="ForwardDay" type="Button" parent="Margin/Layout/TimeBar" unique_id=401254040]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "+1 d"
+
+[node name="Speed" type="OptionButton" parent="Margin/Layout/TimeBar" unique_id=2024369489]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Velocidad de reproducción"
+focus_mode = 0
+
+[node name="Scrub" type="HSlider" parent="Margin/Layout/TimeBar" unique_id=290843775]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Arrastrar: ±30 días alrededor del instante de referencia"
+
+[node name="DateInput" type="LineEdit" parent="Margin/Layout/TimeBar" unique_id=2081582859]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+
+[node name="Go" type="Button" parent="Margin/Layout/TimeBar" unique_id=756389391]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Ir"

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Núcleo de cálculo: C# puro, sin dependencia de Godot. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>PolarisDelta.Core</RootNamespace>
+    <AssemblyName>PolarisDelta.Core</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PrivateAssets="compile": los consumidores (Presentation) no pueden llamar a Swiss Ephemeris directamente. -->
+    <PackageReference Include="SwissEphNet" Version="2.8.0.2" PrivateAssets="compile" />
+    <!-- Cartas natales en SQLite. Solo Core accede a la base de datos; los binarios nativos (e_sqlite3) sí llegan a Godot. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" PrivateAssets="compile" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Historia de las zonas horarias IANA (CivilZone). Incrustada: la conversión de horas no depende del sistema. -->
+    <EmbeddedResource Include="../../data/tz/zones.tsv.gz" LogicalName="zones.tsv.gz" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PolarisDelta.Core.Tests" />
+  </ItemGroup>
+</Project>

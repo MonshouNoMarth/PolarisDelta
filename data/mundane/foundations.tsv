@@ -1,0 +1,50 @@
+# Cartas fundacionales de la biblioteca de País (PolarisDelta).
+# Solo fechas oficiales documentadas (acta, ley o proclamación) y el lugar donde se firmó, proclamó o entró en
+# vigor (la capital si el acto no tiene un lugar propio). La hora no consta en los documentos: se calcula a
+# mediodía de hora local media (LMT). Coordenadas y nombre del lugar: GeoNames (data/geo/cities.tsv.gz).
+# Calendario: G = gregoriano, J = juliano (la fecha se convierte al gregoriano al cargar).
+# clave	país	fecha	calendario	geonameId	lugar	latitud	longitud	acontecimiento	documento
+gb-1707	GB	1707-05-01	J	2643743	London	51.50853	-0.12574	Reino de Gran Bretaña	Actas de Unión de 1706 y 1707 (entrada en vigor)
+us-1776	US	1776-07-04	G	4560349	Philadelphia	39.95238	-75.16362	Independencia de los Estados Unidos	Declaración de Independencia
+gb-1801	GB	1801-01-01	G	2643743	London	51.50853	-0.12574	Reino Unido de Gran Bretaña e Irlanda	Acta de Unión de 1800 (entrada en vigor)
+co-1810	CO	1810-07-20	G	3688689	Bogotá	4.60971	-74.08175	Independencia de Colombia	Acta de la Revolución del 20 de julio
+ve-1811	VE	1811-07-05	G	3646738	Caracas	10.48801	-66.87919	Independencia de Venezuela	Acta de Declaración de Independencia
+es-1812	ES	1812-03-19	G	2520600	Cadiz	36.52672	-6.28910	Constitución de Cádiz	Promulgación de la Constitución Política de la Monarquía Española
+ar-1816	AR	1816-07-09	G	3836873	San Miguel de Tucumán	-26.81601	-65.21051	Independencia de Argentina	Acta de Declaración de la Independencia (Congreso de Tucumán)
+cl-1818	CL	1818-02-12	G	3871336	Santiago	-33.45694	-70.64827	Independencia de Chile	Proclamación y jura del Acta de Independencia
+pe-1821	PE	1821-07-28	G	3936456	Lima	-12.04318	-77.02824	Independencia del Perú	Proclamación de la Independencia
+mx-1821	MX	1821-09-28	G	3530597	Mexico City	19.42847	-99.12766	Independencia de México	Acta de Independencia del Imperio Mexicano
+br-1822	BR	1822-09-07	G	3448439	São Paulo	-23.54750	-46.63611	Independencia de Brasil	Proclamación de la Independencia (Ipiranga)
+uy-1825	UY	1825-08-25	G	3442585	Florida	-34.10032	-56.21477	Independencia de Uruguay	Declaratoria de la Independencia (Asamblea de la Florida)
+bo-1825	BO	1825-08-06	G	3903987	Sucre	-19.03332	-65.26274	Independencia de Bolivia	Acta de la Independencia
+be-1830	BE	1830-10-04	G	2800866	Brussels	50.85045	4.34878	Independencia de Bélgica	Declaración del Gobierno Provisional
+ch-1848	CH	1848-09-12	G	2661552	Bern	46.94809	7.44744	Estado federal suizo	Constitución federal (adopción por la Dieta)
+it-1861	IT	1861-03-17	G	3165524	Turin	45.07049	7.68682	Reino de Italia	Ley de proclamación del Reino de Italia
+ca-1867	CA	1867-07-01	G	6094817	Ottawa	45.41117	-75.69812	Confederación canadiense	Acta de la América del Norte Británica (entrada en vigor)
+ph-1898	PH	1898-06-12	G	1709003	Kawit	14.44426	120.90164	Independencia de Filipinas	Acta de la Proclamación de la Independencia
+au-1901	AU	1901-01-01	G	2147714	Sydney	-33.86785	151.20732	Mancomunidad de Australia	Proclamación de la Federación
+cu-1902	CU	1902-05-20	G	3553478	Havana	23.13302	-82.38304	República de Cuba	Constitución de 1901 (entrada en vigor)
+no-1905	NO	1905-06-07	G	3143244	Oslo	59.91273	10.74609	Disolución de la unión con Suecia	Resolución del Storting
+pt-1910	PT	1910-10-05	G	2267057	Lisbon	38.72509	-9.14980	República Portuguesa	Proclamación de la República
+fi-1917	FI	1917-12-06	G	658225	Helsinki	60.16952	24.93545	Independencia de Finlandia	Declaración de Independencia (Parlamento)
+pl-1918	PL	1918-11-11	G	756135	Warsaw	52.22977	21.01178	Independencia de Polonia	El Consejo de Regencia entrega el mando militar a Piłsudski
+ie-1922	IE	1922-12-06	G	2964574	Dublin	53.33306	-6.24889	Estado Libre Irlandés	Constitución del Estado Libre Irlandés (entrada en vigor)
+tr-1923	TR	1923-10-29	G	323786	Ankara	39.91987	32.85427	República de Turquía	Proclamación de la República (Gran Asamblea Nacional)
+id-1945	ID	1945-08-17	G	1642911	Jakarta	-6.21462	106.84513	Independencia de Indonesia	Proclamación de la Independencia
+pk-1947	PK	1947-08-14	G	1174872	Karachi	24.86080	67.01040	Independencia de Pakistán	Traspaso de poderes ante la Asamblea Constituyente
+in-1947	IN	1947-08-15	G	1261481	New Delhi	28.62137	77.21480	Independencia de la India	Ley de Independencia de la India de 1947
+jp-1947	JP	1947-05-03	G	1850147	Tokyo	35.68950	139.69171	Constitución de Japón	Constitución (entrada en vigor)
+il-1948	IL	1948-05-14	G	293397	Tel Aviv	32.08088	34.78057	Estado de Israel	Declaración de Independencia
+kr-1948	KR	1948-08-15	G	1835848	Seoul	37.56600	126.97840	República de Corea	Proclamación del Gobierno
+de-1949	DE	1949-05-23	G	2946447	Bonn	50.73438	7.09549	República Federal de Alemania	Promulgación de la Ley Fundamental
+cn-1949	CN	1949-10-01	G	1816670	Beijing	39.90750	116.39723	República Popular China	Proclamación de la República Popular
+fr-1958	FR	1958-10-04	G	2988507	Paris	48.85341	2.34880	Quinta República Francesa	Promulgación de la Constitución
+ng-1960	NG	1960-10-01	G	2332459	Lagos	6.45407	3.39467	Independencia de Nigeria	Ley de Independencia de Nigeria (entrada en vigor)
+za-1961	ZA	1961-05-31	G	964137	Pretoria	-25.74486	28.18783	República de Sudáfrica	Constitución de la República (entrada en vigor)
+ke-1963	KE	1963-12-12	G	184745	Nairobi	-1.28333	36.81667	Independencia de Kenia	Ley de Independencia de Kenia (entrada en vigor)
+es-1978	ES	1978-12-27	G	3117735	Madrid	40.41650	-3.70256	Constitución Española	Sanción de la Constitución
+ru-1990	RU	1990-06-12	G	524901	Moscow	55.75204	37.61781	Federación de Rusia	Declaración de Soberanía Estatal
+de-1990	DE	1990-10-03	G	2950159	Berlin	52.52437	13.41053	Reunificación alemana	Tratado de Unificación (entrada en vigor)
+ua-1991	UA	1991-08-24	G	703448	Kyiv	50.45466	30.52380	Independencia de Ucrania	Acta de Declaración de Independencia
+cz-1993	CZ	1993-01-01	G	3067696	Prague	50.08804	14.42076	República Checa	Ley constitucional de disolución de Checoslovaquia
+sk-1993	SK	1993-01-01	G	3060972	Bratislava	48.14816	17.10674	República Eslovaca	Ley constitucional de disolución de Checoslovaquia

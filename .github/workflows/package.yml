@@ -1,0 +1,155 @@
+# Genera los paquetes descargables (tools/package.sh), los abre en Linux, Windows y macOS y, si se ha creado una
+# etiqueta v…, los deja en un BORRADOR de versión: publicarlo es una decisión manual.
+name: Paquetes
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - export_presets.cfg
+      - tools/package.sh
+      - .github/workflows/package.yml
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.8-stable
+  GODOT_TEMPLATES: 4.8.stable.mono
+  # No empiezan por RCODESIGN_: rcodesign lee como configuración las variables de entorno con ese prefijo.
+  APPLE_CODESIGN_VERSION: 0.29.0
+  APPLE_CODESIGN_SHA256: dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: La etiqueta coincide con la versión de project.godot
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot)"
+          [[ "v$version" == "$GITHUB_REF_NAME" ]] || { echo "La etiqueta $GITHUB_REF_NAME no es v$version."; exit 1; }
+      - name: Tests del núcleo
+        run: dotnet test tests/PolarisDelta.Core.Tests
+      - name: Godot y plantillas de exportación
+        uses: actions/cache@v4
+        id: godot
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-mono
+      - name: Descargar Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION"
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}_mono_linux_x86_64.zip"
+          curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}_mono_export_templates.tpz"
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/$GODOT_TEMPLATES
+          unzip -q godot.zip -d ~/godot
+          unzip -q templates.tpz -d templates
+          # Solo las plantillas de escritorio en versión final: las demás (Android, iOS, depuración) no se usan.
+          mv templates/templates/{linux_release.x86_64,windows_release_x86_64.exe,windows_release_x86_64_console.exe,macos.zip,version.txt} \
+            ~/.local/share/godot/export_templates/$GODOT_TEMPLATES/
+          rm -rf godot.zip templates.tpz templates
+      - name: Descargar rcodesign
+        run: |
+          name="apple-codesign-$APPLE_CODESIGN_VERSION-x86_64-unknown-linux-musl"
+          curl -fsSL -o rcodesign.tar.gz \
+            "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F$APPLE_CODESIGN_VERSION/$name.tar.gz"
+          echo "$APPLE_CODESIGN_SHA256  rcodesign.tar.gz" | sha256sum --check
+          tar -xzf rcodesign.tar.gz -C "$RUNNER_TEMP"
+          echo "RCODESIGN=$RUNNER_TEMP/$name/rcodesign" >> "$GITHUB_ENV"
+          rm rcodesign.tar.gz
+      - name: Generar los paquetes
+        run: |
+          GODOT="$(echo ~/godot/Godot_v*/Godot_v*.x86_64)" tools/package.sh
+          cat dist/SHA256SUMS.txt
+      - name: Abrir el paquete de Linux
+        run: |
+          mkdir app && tar -xzf dist/PolarisDelta-*-linux-x86_64.tar.gz -C app
+          cd app/PolarisDelta-*
+          timeout 300 xvfb-run -a -s "-screen 0 1680x980x24" "./Polaris Delta.x86_64" --rendering-driver opengl3 -- \
+            --screenshot="$RUNNER_TEMP/linux.png" --module=transits || true
+          test -s "$RUNNER_TEMP/linux.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes
+          path: dist/
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-linux
+          path: ${{ runner.temp }}/linux.png
+
+  # Las dos pruebas siguientes abren el paquete en el sistema real y piden una captura de Tránsitos: si el programa no
+  # arranca, no encuentra ephe/ o no dibuja, no hay captura y la prueba falla.
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes
+          path: dist
+      - name: Abrir el paquete de Windows
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem dist\PolarisDelta-*-windows-x86_64.zip).FullName -DestinationPath app
+          $exe = (Get-ChildItem app -Recurse -Filter 'Polaris Delta.exe').FullName
+          $shot = Join-Path $env:RUNNER_TEMP 'windows.png'
+          $process = Start-Process -FilePath $exe -ArgumentList '--', "--screenshot=$shot", '--module=transits' -PassThru
+          if (-not $process.WaitForExit(300000)) { $process.Kill(); throw 'El programa no terminó en 5 minutos.' }
+          if (-not (Test-Path $shot)) { throw 'El programa no generó la captura.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-windows
+          path: ${{ runner.temp }}/windows.png
+
+  macos:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes
+          path: dist
+      - name: Abrir el paquete de macOS
+        run: |
+          mkdir app && unzip -q dist/PolarisDelta-*-macos-universal.zip -d app
+          bundle="$(echo app/PolarisDelta-*/"Polaris Delta.app")"
+          codesign --verify --deep --strict --verbose=2 "$bundle"
+          "$bundle/Contents/MacOS/Polaris Delta" -- --screenshot="$RUNNER_TEMP/macos.png" --module=transits &
+          pid=$!
+          for _ in $(seq 150); do kill -0 $pid 2>/dev/null || break; sleep 2; done
+          if kill -0 $pid 2>/dev/null; then kill $pid; echo "El programa no terminó en 5 minutos."; exit 1; fi
+          test -s "$RUNNER_TEMP/macos.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captura-macos
+          path: ${{ runner.temp }}/macos.png
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes
+          path: dist
+      - name: Crear el borrador de versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft \
+            --title "Polaris Delta ${GITHUB_REF_NAME#v}" --generate-notes
